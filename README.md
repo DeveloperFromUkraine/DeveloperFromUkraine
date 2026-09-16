@@ -1,16 +1,18 @@
-## Hi there 👋
+### Hi, I'm Volodymyr 👋
 
-<!--
-**DeveloperFromUkraine/DeveloperFromUkraine** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**Tech Lead / Senior Software Engineer** — 9+ years building frontend & full-stack products.  
+Based in Kraków, Poland.
 
-Here are some ideas to get you started:
+- 🔭 Currently focused on scalable React/Next.js architectures and Node.js backends on AWS
+- 🛠️ Core stack: **TypeScript · React · Next.js · Node.js · AWS**
+- 👥 Leading frontend teams — architecture decisions, code review culture, mentoring
+- 📫 Reach me: [LinkedIn](https://linkedin.com/in/volodymyr-kozlov) · [email](mailto:vovakozlovkh@gmail.com)
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+---
+
+#### Pinned projects below showcase:
+- Full-stack architecture & auth patterns
+- Test coverage & CI/CD discipline
+- Clean, documented, production-style code
+
+![](https://komarev.com/ghpvc/?username=DeveloperFromUkraine&color=blue)
