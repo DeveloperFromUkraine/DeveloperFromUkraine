@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volodymyr Kozlov</title>
+<meta name="claude:search" content="Personal CV website of a tech lead and senior software engineer. Shows a career timeline drawn to scale, key results, work history, selected projects, skills and contact details. Styled like a Swiss railway timetable with large numerals and a red accent. Also called a portfolio, online resume or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, personal page shown to hiring managers
+   IDEA a Swiss railway timetable: strict left edge, big hanging numerals, red signal
+   PICTURE a career line at true time scale 2014 to now, each stop a company
+   COLOUR white ground, black ink, signal red #e4002b, one grey; night #0e0e0e
+   TYPE Archivo wide 800 for display + Archivo for text
+   LAYOUT name across the top, timeline full width beneath, figures in a row; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:28px;padding-top:14px;border-top:6px solid var(--ink)}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+p{margin:0 0 12px;max-width:68ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px 22px;align-items:center;flex-wrap:wrap;padding:12px max(5vw,16px)}
+nav b{font-stretch:112%;font-weight:800;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--red)}
+@media(max-width:600px){nav a:not(.k){display:none}}
+</style>
+<nav><div class="wrap"><b>V. Kozlov</b><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a class="k" href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{border-top:14px solid var(--red)}
+.hero h1{font-size:clamp(40px,7vw,84px);text-wrap:balance}
+.role{font-size:clamp(19px,2vw,24px);font-weight:600;margin:14px 0 10px}
+.meta{color:var(--grey);font-size:16px;display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:18px}
+.lead{font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+</style>
+<header class="band hero"><div class="wrap">
+<h1>Volodymyr Kozlov</h1>
+<p class="role">Tech Lead · Senior Software Engineer · AI-assisted engineering</p>
+<div class="meta"><span>Kraków, Poland</span><span>9+ years in frontend and full-stack</span><span>React, Next.js, TypeScript, Node.js, AWS</span></div>
+<p class="lead">I build products end to end, from business discovery to architecture, delivery and the team. Lately most of my work is about using AI where it actually saves time: coding agents, agentic workflows and small internal tools that remove manual work.</p>
+<div class="cta"><a class="btn p" href="#contact">Get in touch</a><a class="btn" href="https://github.com/DeveloperFromUkraine">GitHub</a></div>
+</div></header>
+
+<style>
+.tl{background:var(--soft)}
+.fig{position:relative;height:230px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Archivo,sans-serif;font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px}
+.fig .y{fill:var(--grey);font-size:13px}
+.cap{color:var(--grey);font-size:15px;margin-top:8px}
+</style>
+<section class="band tl" aria-label="Career timeline"><div class="wrap">
+<h2>Twelve years on one line</h2>
+<div class="fig" id="fig"><svg id="tlsvg" role="img" aria-label="Career timeline from 2014 to today"></svg></div>
+<p class="cap">Each stop is drawn to true length. Red marks lead roles.</p>
+</div></section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:28px}
+.n{border-top:2px solid var(--ink);padding-top:12px}
+.n b{display:block;font-stretch:115%;font-weight:800;font-size:clamp(38px,4.6vw,58px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.n b i{font-style:normal;color:var(--red)}
+.n span{display:block;margin-top:10px;font-size:16px}
+</style>
+<section class="band" aria-label="Results"><div class="wrap">
+<h2>Results I can point to</h2>
+<div class="nums">
+<div class="n"><b>30<i>+</i></b><span>countries on one multi-market platform I led, built to scale to 50+</span></div>
+<div class="n"><b>2d<i>→</i>1h</b><span>time to launch a new country after I moved onboarding to configuration</span></div>
+<div class="n"><b>40<i>→</i>4</b><span>minutes of build time, with my npm package that generates Bazel config for Angular apps</span></div>
+<div class="n"><b>96<i>%</i></b><span>test coverage on safety-critical modules of an autopilot speed-control system</span></div>
+</div>
+</div></section>
+
+<style>
+.job{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.when{font-stretch:112%;font-weight:800;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
+.when small{display:block;font-weight:500;font-size:15px;color:var(--grey);font-stretch:100%;margin-top:4px}
+.job h3{font-size:22px;margin-bottom:4px}
+.org{color:var(--grey);margin-bottom:12px}
+.job ul{margin:0;padding-left:1.1em;max-width:72ch}
+.job li{margin:0 0 7px}
+.job li::marker{color:var(--red)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13px;padding:3px 9px;border:1px solid var(--line)}
+.sum{max-width:72ch;margin-bottom:16px}
+.prj{border-left:4px solid var(--line);padding:2px 0 2px 18px;margin:0 0 20px}
+.prj.lead{border-left-color:var(--red)}
+.prj h4{font-stretch:108%;font-size:18px;margin:0 0 2px;letter-spacing:-.01em}
+.prj .team{color:var(--grey);font-size:14px;margin-bottom:8px}
+.prj p{font-size:16px;margin-bottom:8px}
+.work-intro{display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--grey);margin:-12px 0 8px;font-size:16px}
+.work-intro b{color:var(--ink)}
+@media(max-width:600px){.job{grid-template-columns:1fr}.prj{padding-left:14px}}
+</style>
+<section class="band" id="work"><div class="wrap">
+<h2>Work</h2>
+<div class="work-intro" id="wi"></div>
+<div id="jobs"></div>
+</div></section>
+
+<style>
+.pj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:24px}
+.card{border:2px solid var(--ink);padding:22px;display:flex;flex-direction:column}
+.card h3{font-size:21px;margin-bottom:10px}
+.card p{font-size:16px}
+.card a{margin-top:auto;font-weight:700;padding-top:8px}
+.card .k{color:var(--grey);font-size:14px;margin-bottom:8px}
+</style>
+<section class="band" id="projects" style="background:var(--soft)"><div class="wrap">
+<h2>Highlights</h2>
+<div class="pj">
+<div class="card"><div class="k">AI · open source</div><h3>Agentic PR test-writing flow</h3><p>An agent flow that reads a pull request and writes the missing tests. I built it for production at an enterprise client; this is the public version of the same approach.</p><a href="https://github.com/DeveloperFromUkraine/tasky-app-ai-flow">View on GitHub</a></div>
+<div class="card"><div class="k">AI · own product</div><h3>AI job-matching app</h3><p>React and TypeScript app on the Claude API. It scores job postings against a candidate profile from 0 to 100 with a per-criterion breakdown, drafts the profile from a CV with structured extraction, runs background scoring under a spend cap and treats third-party text as untrusted. RAG search is in progress.</p></div>
+<div class="card"><div class="k">Developer tooling</div><h3>Bazel for Angular</h3><p>Worked with the Angular CLI team on Bazel support. My npm package parsed existing Angular apps through the AST and generated the Bazel config, with remote builds on GCP. Builds went from over 40 minutes to under 4. I consider it my most useful work.</p></div>
+<div class="card"><div class="k">Product</div><h3>Dynamic forms engine</h3><p>For a white-label lending platform: business users build their own loan forms with fields, validations and layouts, no developer needed. Also a D3.js graph that draws company ownership and director relationships.</p></div>
+</div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:22px 32px}
+.sk h3{font-size:17px;margin-bottom:6px;color:var(--red);font-stretch:100%}
+.sk p{font-size:16px;margin:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:32px;margin-top:48px}
+.two h3{font-size:20px;margin-bottom:12px}
+.two ul{list-style:none;padding:0;margin:0}
+.two li{padding:10px 0;border-top:1px solid var(--line)}
+.two li small{display:block;color:var(--grey);font-size:15px}
+</style>
+<section class="band" id="skills"><div class="wrap">
+<h2>Skills</h2>
+<div class="sk">
+<div><h3>AI and LLM</h3><p>Claude and OpenAI APIs, structured outputs, AI agents and tool calling, MCP, prompt-injection safeguards, RAG (in progress). Claude Code daily, GitHub Copilot, coding agents.</p></div>
+<div><h3>Frontend</h3><p>React, Next.js, TypeScript, Angular, Vue.js, Redux, D3.js, Material UI, Tailwind, Storybook, micro-frontends (Single-SPA, Module Federation).</p></div>
+<div><h3>Backend and cloud</h3><p>Node.js, serverless, AWS (Lambda, API Gateway, CloudFront, S3, DynamoDB, KMS), GCP, Terraform, Vault, Docker.</p></div>
+<div><h3>Delivery</h3><p>GitHub Actions, Jenkins, Nx monorepos, Vite, Bazel. Jest, Vitest, Testing Library, Cypress, Playwright. SonarQube, SAST/DAST gates.</p></div>
+<div><h3>Leadership</h3><p>Teams of up to 13 for 5+ years. Architecture Review Boards, hiring, onboarding, 1-on-1s, roadmap and budget, Scrum and Kanban.</p></div>
+<div><h3>Domains</h3><p>Fintech (lending, payments, private markets), regulated healthcare (GxP, GCP), multi-market public platforms, automotive.</p></div>
+</div>
+<div class="two">
+<div><h3>Education</h3><ul>
+<li>National Technical University "KPI"<small>Master's, Computer Engineering · 2020–2021</small></li>
+<li>Simon Kuznets Kharkiv National University of Economics<small>Master's, Management of Organizations · 2008–2013</small></li>
+</ul></div>
+<div><h3>Languages</h3><ul>
+<li>English<small>C1</small></li>
+<li>Ukrainian<small>Native</small></li>
+<li>Russian<small>Bilingual</small></li>
+</ul></div>
+</div>
+</div></section>
+
+<style>
+.ct{background:var(--ink);color:var(--bg)}
+.ct h2{border-color:var(--red);color:var(--bg)}
+.ct .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:24px}
+.ct .row div{border-top:2px solid var(--red);padding-top:10px}
+.ct small{display:block;opacity:.7;font-size:14px}
+.ct a,.ct span.v{font-size:clamp(18px,2vw,22px);font-weight:700;overflow-wrap:anywhere}
+.copy{margin-top:8px;min-height:40px;padding:0 14px;font:600 14px Archivo,sans-serif;background:transparent;color:inherit;border:1px solid currentColor;cursor:pointer}
+footer{margin-top:40px;opacity:.6;font-size:14px}
+</style>
+<section class="band ct" id="contact"><div class="wrap">
+<h2>Contact</h2>
+<div class="row">
+<div><small>Email</small><span class="v" id="mail">vovakozlovkh@gmail.com</span><br><button class="copy" id="cp" type="button">Copy email</button></div>
+<div><small>GitHub</small><a href="https://github.com/DeveloperFromUkraine">DeveloperFromUkraine</a></div>
+<div><small>Based in</small><span class="v">Kraków, Poland · UTC+1</span><br><small style="margin-top:6px">Open to remote roles in Europe and UK hours</small></div>
+</div>
+<footer>© 2026 Volodymyr Kozlov</footer>
+</div></section>
+
+<script>
+{
+const jobs=[
+{f:2022,t:2027,lab:"Contract",when:"2022 – now",org:"Self-employed · remote",role:"Tech Lead / Senior Frontend Engineer",lead:true,
+sum:"Contract engagements for SaaS and fintech companies: lending, multi-market public websites, payments and private markets. Plus my own AI product.",
+pr:[
+{n:"Multi-market public platform",team:"Acting Tech Lead · 2 FE, 2 BE, 1 QA, 2 POs, PM, Scrum Master",lead:true,pts:[
+"Owned frontend and backend architecture from discovery to production: Next.js on AWS Lambda via OpenNext, CloudFront, S3, API Gateway, Terraform. Defended it at Architecture Review Boards.",
+"Launched in 30+ countries, built to scale to 50+. Moved market onboarding to configuration with geo-restriction rules: a new country went from about 2 days of developer work to under an hour.",
+"Led the CI/CD migration from Bitbucket/Jenkins to GitHub Actions on self-hosted Kubernetes runners: reusable workflows, prod approvals, Vault secrets, SonarQube, SAST/DAST and IaC gates, Playwright E2E for ~30 markets on BrowserStack.",
+"Drove that migration with Claude Code and MCP over Confluence, CI logs and Terraform plans, while owning every decision, review and deploy. Built an agentic PR test-writing flow that runs in production.",
+"Led hiring, budget, roadmap and Scrum."],tags:["Next.js","OpenNext","AWS","Terraform","GitHub Actions","Kubernetes","Playwright","Claude Code","MCP"]},
+{n:"SaaS lending and leasing platform",team:"Frontend · white-label for SME and enterprise · 4 FE, 6 BE, 3 QA, 4 POs",pts:[
+"Built React/Next.js components shared across white-label instances.",
+"Designed a dynamic forms engine: business users create their own loan forms with configurable fields, validations and layouts, with no developer involved.",
+"Built D3.js visualisations, including a custom graph algorithm that draws company ownership structures and director relationships.",
+"Maintained the Storybook component library and supported Cypress test automation."],tags:["React","Next.js","D3.js","Storybook","Cypress"]},
+{n:"Payments platform, payout team",team:"Senior Engineer · breakdown, review and architecture owner",pts:[
+"Worked on fund in/out flows and contract payments.",
+"Migrated a rule-driven service to new infrastructure, a new frontend stack and UI library, and moved the build from Vite to an Nx monorepo.",
+"Turned the library docs and migration conventions into AI-agent rules and skills, so agent-driven refactoring stayed consistent across the codebase."],tags:["React","Nx","Vite","AI agents"]},
+{n:"Private-markets fintech SaaS",team:"Senior Engineer · global platform for fund managers and investors",pts:[
+"Delivered React/Next.js features for investor onboarding, fund administration, transfer agency and portfolio management.",
+"Built a shared design system and UI library; contributed to architecture and API design.",
+"Mentored engineers and set code-review and CI/CD standards."],tags:["React","Next.js","GraphQL","Design system"]},
+{n:"AI job-matching app (own product)",team:"Solo · design, build, test",pts:[
+"React/TypeScript app on the Claude API: scores job postings against a candidate profile from 0 to 100 with a per-criterion breakdown and a short 'why it fits' note.",
+"Drafts the profile from a CV with structured extraction; runs background scoring under a spend cap; treats third-party text as untrusted, with prompt-injection safeguards.",
+"Tested with Vitest, Testing Library and Playwright; built with coding agents. RAG search with embeddings and hybrid retrieval is in progress."],tags:["Claude API","TypeScript","React","Vitest","Playwright"]}
+]},
+{f:2020,t:2022,lab:"Capgemini",when:"2020 – 2022",org:"Capgemini Engineering · client Novartis",role:"Engineering Team Lead",lead:true,
+sum:"Led architecture and teams for regulated pharma platforms (GxP, GCP), following the client's SDLC and validation process.",
+pr:[
+{n:"Mosaic",team:"Team Lead · 4 FE, 4 full-stack, 2 QA, designer, BA",lead:true,pts:[
+"GxP-regulated micro-frontend platform for managing physicians, hospitals and patients, including patient-reported forms that let doctors follow patients' health.",
+"Introduced Single-SPA so several distributed teams could deliver independently and pick their own tech.",
+"Built data-integrity controls: full audit trail, immutable records, role-based access; protected patient data with encryption and masking under GDPR.",
+"Contributed to the Design Specification, Validation Plan and Traceability Matrix with the QA Lead; ran DEV/TEST/VAL/PROD environments and controlled releases."],tags:["React","Redux","Single-SPA","Node.js","GxP"]},
+{n:"Launch 360",team:"Team Lead · 2 FE, 2 BE, 1 QA",lead:true,pts:[
+"GCP-regulated platform for global pharma operations that visualises a drug's path from molecule discovery through clinical milestones to market launch.",
+"Launch-readiness tracking across countries and revenue forecasting per product and market, built with D3.js."],tags:["React","D3.js","TypeScript"]},
+{n:"Team and stakeholders",team:"Across both projects",pts:[
+"Presented and defended architecture at Architecture Review Boards.",
+"Worked directly with client stakeholders alongside the BA to clarify requirements and propose solutions.",
+"Ran hiring and onboarding, 1-on-1s and growth plans; resolved team conflicts. Wrote technical documentation with worked examples."],tags:["Leadership","Hiring","ARB"]}
+]},
+{f:2019,t:2020,lab:"Ciklum",when:"2019 – 2020",org:"Ciklum",role:"Tech Lead & Senior React Engineer",lead:true,
+sum:"Tech Lead on one product and senior engineer on another, both in Scrum with two-week sprints.",
+pr:[
+{n:"Virtual Safety Command Platform",team:"Tech Lead · 2 FE, 2 mobile, 2 QA",lead:true,pts:[
+"Tactical and strategic operations platform with military-grade encryption, WebRTC communication and advanced mapping.",
+"Learned WebRTC, MapBox GL and LiveSwitch from scratch and shipped the real-time calling and mapping features.",
+"Ran planning, refinement and retros; worked with the client directly on requirements; mentored junior developers."],tags:["React","WebRTC","MapBox GL","LiveSwitch"]},
+{n:"Digital Bill of Material",team:"Senior React Engineer · 4 FE, 4 BE, 2 QA",pts:[
+"White-label SaaS for design and manufacturing data at a global apparel and accessories company.",
+"Delivered core UI features with Redux and TypeScript, kept test coverage above 80%, and enforced review and ESLint standards."],tags:["React","Redux","TypeScript","Jest"]}
+]},
+{f:2018,t:2019,lab:"Intellias",when:"2018 – 2019",org:"Intellias",role:"Software Engineer (React)",
+sum:"Worked across three products in parallel, balancing priorities between them.",
+pr:[
+{n:"Vehicle Speed Control System",team:"Full-stack · web, backend and SDK",pts:[
+"Navigation and speed management for autopilot systems in connected vehicles, under strict safety requirements.",
+"Built backend on a fully serverless AWS setup (Lambda, API Gateway, KMS) and reached 96%+ test coverage on access control, navigation data and critical logic.",
+"Brought in TypeScript on my own initiative, typing from the API layer inward, and made type checks block PRs in CI."],tags:["React","Node.js","AWS Lambda","KMS","TypeScript"]},
+{n:"Medical Control System",team:"Frontend",pts:[
+"Platform for tracking compliance violations by medical institutions and professionals. Integrated the frontend with REST APIs and verified key user flows."],tags:["React","REST"]},
+{n:"Internal CRM",team:"Frontend",pts:[
+"Vue.js tools for managing HR interview workflows."],tags:["Vue.js"]}
+]},
+{f:2016,t:2018,lab:"GlobalLogic",when:"2016 – 2018",org:"GlobalLogic and open source (NDA)",role:"Software Engineer (Angular)",
+sum:"Open-source developer tooling with the Angular CLI team, plus client product work.",
+pr:[
+{n:"Bazel support for Angular",team:"Open source · with the Angular CLI team",lead:true,pts:[
+"Built an npm package that reads existing Angular 2+ apps through the AST and generates their Bazel config.",
+"With Bazel remote builds on GCP, build time dropped from 40+ minutes to under 4. Automated remote macOS builds with Docker and GCP despite OS compatibility issues in early cloud environments."],tags:["Angular","Bazel","GCP","Docker"]},
+{n:"Offline-first desktop and web app",team:"Client project",pts:[
+"Electron + Angular hybrid with offline-first support on PouchDB and optimised data sync.",
+"i18next localisation for 50+ countries with dynamic switching and regional formats, covered by snapshot tests.",
+"Cut load time by 20% with lazy loading, chunk splitting and prefetching; took part in on-site stakeholder workshops."],tags:["Angular","Electron","PouchDB","i18next"]}
+]},
+{f:2014,t:2016,lab:"Freelance",when:"2014 – 2016",org:"Freelance · remote",role:"Front End Developer (Angular)",
+sum:"Built and migrated frontends for clients in catering, e-commerce and recruiting.",
+pr:[
+{n:"Food ordering system",team:"Global catering provider",pts:["Migrated the legacy app from AngularJS to Angular 2+ and improved performance by 10% with lazy loading and better data preloading."],tags:["Angular 2+","AngularJS"]},
+{n:"Sales services platform",team:"E-commerce",pts:["Built the frontend architecture for a platform integrated with Shopify."],tags:["Angular","Shopify"]},
+{n:"Job search system",team:"Recruiting",pts:["Built it from scratch in AngularJS, with part-time and full-time listings and i18next support for 10 countries."],tags:["AngularJS","i18next"]}
+]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nP=jobs.reduce((a,j)=>a+j.pr.filter(p=>!/^Team and/.test(p.n)).length,0);
+document.getElementById('wi').innerHTML=`<span><b>${nP}</b> products and projects</span><span><b>${jobs.length}</b> employers and engagements</span><span><b>2014 – now</b></span>`;
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><div class="when">${esc(j.when)}<small>${esc(j.org)}</small></div><div><h3>${esc(j.role)}</h3><p class="sum">${esc(j.sum)}</p>${j.pr.map(p=>`<div class="prj${p.lead?' lead':''}"><h4>${esc(p.n)}</h4><div class="team">${esc(p.team)}</div><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('')}</div></article>`).join('');
+
+const s=document.getElementById('tlsvg');
+const now=2026.95,y0=2014;
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+const L=8,R=W-8,x=v=>L+(Math.min(v,now)-y0)/(now-y0)*(R-L);
+const mid=H*.5,narrow=W<520;
+let o='';
+for(let y=y0;y<=2026;y++){if(narrow&&y%2)continue;const xx=x(y);o+=`<line x1="${xx}" x2="${xx}" y1="${mid+22}" y2="${mid+30}" stroke="currentColor" opacity=".35"/><text class="y" x="${xx}" y="${mid+48}" text-anchor="middle">${narrow?"'"+String(y).slice(2):y}</text>`}
+jobs.slice().reverse().forEach((j,i)=>{
+const a=x(j.f),b=x(j.t),col=j.lead?'var(--red)':'var(--ink)';
+o+=`<rect x="${a+1}" y="${mid-9}" width="${Math.max(b-a-2,2)}" height="18" fill="${col}"/>`;
+o+=`<circle cx="${a+1}" cy="${mid}" r="7" fill="var(--soft)" stroke="${col}" stroke-width="4"/>`;
+const up=i%2===0,ty=up?mid-30:mid-30;
+const lx=Math.min(Math.max((a+b)/2,L+30),R-30);
+if(!narrow||j.lead||i%2===0)o+=`<text x="${lx}" y="${up?mid-24:mid-24}" text-anchor="middle" font-weight="700">${esc(j.lab)}</text>`;
+});
+o+=`<text x="${R}" y="${mid-56}" text-anchor="end" font-weight="800" style="font-size:16px">Today</text><line x1="${R-1}" x2="${R-1}" y1="${mid-50}" y2="${mid+12}" stroke="var(--red)" stroke-width="2"/>`;
+s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+
+document.getElementById('cp').addEventListener('click',async e=>{
+try{await navigator.clipboard.writeText('vovakozlovkh@gmail.com');e.target.textContent='Copied'}catch(_){e.target.textContent='Select and copy the address'}
+setTimeout(()=>e.target.textContent='Copy email',2000);
+});
+}
+</script>
+</body>
+</html>
